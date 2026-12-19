@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"os"
 	"time"
+
+	"github.com/mattn/go-isatty"
 )
 
 func liveBubble(r liveRenderer, t typing, delay time.Duration) {
@@ -16,8 +18,7 @@ func liveBubble(r liveRenderer, t typing, delay time.Duration) {
 }
 
 func isTerminal(f *os.File) bool {
-	fi, err := f.Stat()
-	return (err == nil) && (fi.Mode()&os.ModeCharDevice != 0)
+	return isatty.IsTerminal(f.Fd())
 }
 
 func runCLI(fetch func() (string, error), live, plain bool) error {

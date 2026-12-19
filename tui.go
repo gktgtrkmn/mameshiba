@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"strings"
 	"time"
 
@@ -57,6 +58,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case factMsg:
 		m.gen++
 		if msg.err != nil {
+			m.screen = fmt.Sprintf("Could not fetch a fact: %v\nRetrying in %s. Press n to retry.", msg.err, m.interval)
 			return m, nextCmd(m.gen, m.interval)
 		}
 		m.typing = newTyping(greeting, msg.fact)
