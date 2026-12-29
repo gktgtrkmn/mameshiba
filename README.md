@@ -75,6 +75,12 @@ Install into your profile:
 $ nix profile install github:gktgtrkmn/mameshiba#mameshiba
 ```
 
+Upgrade the profile to master:
+
+```console
+$ nix profile upgrade mameshiba
+```
+
 For development, `nix develop` gives you a shell with Go, gopls, and gotools.
 
 ## Plan
