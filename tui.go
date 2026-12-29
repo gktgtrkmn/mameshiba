@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"strings"
 	"time"
 
@@ -90,6 +91,9 @@ func (m model) View() string {
 }
 
 func runTUI(fetch func() (string, error), interval time.Duration) error {
+	if !isTerminal(os.Stdout) {
+		return fmt.Errorf("-tui requires stdout to be a terminal")
+	}
 	m := model{fetch: fetch, interval: interval, renderer: tuiLive{}}
 	_, err := tea.NewProgram(m, tea.WithAltScreen()).Run()
 	return err
